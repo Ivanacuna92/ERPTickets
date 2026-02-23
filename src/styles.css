@@ -1,3 +1,355 @@
 /* You can add global styles to this file, and also import other style files */
 
+@import "primeicons/primeicons.css";
+
 @import "tailwindcss";
+
+/* ============================================
+   NEUMORPHISM DESIGN SYSTEM
+   ============================================ */
+:root {
+  --neu-bg: #e8eef5;
+  --neu-shadow-dark: #c8ced5;
+  --neu-shadow-light: #ffffff;
+  --neu-radius: 16px;
+  --neu-radius-sm: 10px;
+
+  --neu-shadow-raised: 6px 6px 12px var(--neu-shadow-dark), -6px -6px 12px var(--neu-shadow-light);
+  --neu-shadow-raised-sm: 3px 3px 6px var(--neu-shadow-dark), -3px -3px 6px var(--neu-shadow-light);
+
+  --neu-shadow-inset: inset 4px 4px 8px var(--neu-shadow-dark), inset -4px -4px 8px var(--neu-shadow-light);
+  --neu-shadow-inset-sm: inset 2px 2px 4px var(--neu-shadow-dark), inset -2px -2px 4px var(--neu-shadow-light);
+
+  --neu-gradient: linear-gradient(145deg, #f0f4fa, #dce2e9);
+  --neu-gradient-hover: linear-gradient(145deg, #dce2e9, #f0f4fa);
+
+  --neu-accent: #4a90d9;
+  --neu-success: #10b981;
+  --neu-warning: #f59e0b;
+  --neu-danger: #ef4444;
+  --neu-info: #0ea5e9;
+
+  /* Extended palette */
+  --neu-purple: #8b5cf6;
+  --neu-teal: #14b8a6;
+  --neu-rose: #f43f5e;
+  --neu-indigo: #6366f1;
+  --neu-amber: #f59e0b;
+  --neu-emerald: #10b981;
+  --neu-orange: #f97316;
+  --neu-cyan: #06b6d4;
+}
+
+/* ============================================
+   COLOR ACCENT UTILITIES
+   ============================================ */
+
+/* Gradient top-bar accent for cards */
+.neu-accent-bar {
+  position: relative;
+  overflow: hidden;
+}
+.neu-accent-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: var(--neu-radius) var(--neu-radius) 0 0;
+}
+.neu-accent-blue::before { background: linear-gradient(90deg, #4a90d9, #6366f1); }
+.neu-accent-purple::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+.neu-accent-teal::before { background: linear-gradient(90deg, #14b8a6, #06b6d4); }
+.neu-accent-amber::before { background: linear-gradient(90deg, #f59e0b, #f97316); }
+.neu-accent-rose::before { background: linear-gradient(90deg, #f43f5e, #fb7185); }
+.neu-accent-emerald::before { background: linear-gradient(90deg, #10b981, #34d399); }
+.neu-accent-indigo::before { background: linear-gradient(90deg, #6366f1, #818cf8); }
+.neu-accent-multi::before { background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899, #f43f5e); }
+
+/* Colored icon circles */
+.neu-icon-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 3px 3px 6px var(--neu-shadow-dark), -3px -3px 6px var(--neu-shadow-light);
+}
+.neu-icon-blue { background: linear-gradient(145deg, #4a90d9, #3a7bc8); color: white; }
+.neu-icon-purple { background: linear-gradient(145deg, #8b5cf6, #7c3aed); color: white; }
+.neu-icon-teal { background: linear-gradient(145deg, #14b8a6, #0d9488); color: white; }
+.neu-icon-amber { background: linear-gradient(145deg, #f59e0b, #d97706); color: white; }
+.neu-icon-rose { background: linear-gradient(145deg, #f43f5e, #e11d48); color: white; }
+.neu-icon-emerald { background: linear-gradient(145deg, #10b981, #059669); color: white; }
+.neu-icon-indigo { background: linear-gradient(145deg, #6366f1, #4f46e5); color: white; }
+.neu-icon-orange { background: linear-gradient(145deg, #f97316, #ea580c); color: white; }
+.neu-icon-cyan { background: linear-gradient(145deg, #06b6d4, #0891b2); color: white; }
+
+/* Section header with colored left border */
+.neu-section-header {
+  padding-left: 14px;
+  border-left: 4px solid;
+  border-radius: 0;
+}
+.neu-section-blue { border-color: var(--neu-accent); }
+.neu-section-purple { border-color: var(--neu-purple); }
+.neu-section-teal { border-color: var(--neu-teal); }
+.neu-section-amber { border-color: var(--neu-amber); }
+.neu-section-rose { border-color: var(--neu-rose); }
+.neu-section-emerald { border-color: var(--neu-emerald); }
+
+html, body {
+  background-color: var(--neu-bg) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #4a5568;
+  margin: 0;
+  padding: 0;
+}
+
+/* Utility classes */
+.neu-raised {
+  background: var(--neu-gradient);
+  box-shadow: var(--neu-shadow-raised);
+  border-radius: var(--neu-radius);
+  border: none;
+}
+
+.neu-raised-sm {
+  background: var(--neu-gradient);
+  box-shadow: var(--neu-shadow-raised-sm);
+  border-radius: var(--neu-radius-sm);
+  border: none;
+}
+
+.neu-inset {
+  background: var(--neu-bg);
+  box-shadow: var(--neu-shadow-inset);
+  border-radius: var(--neu-radius);
+  border: none;
+}
+
+.neu-inset-sm {
+  background: var(--neu-bg);
+  box-shadow: var(--neu-shadow-inset-sm);
+  border-radius: var(--neu-radius-sm);
+  border: none;
+}
+
+.neu-flat {
+  background: var(--neu-bg);
+  box-shadow: none;
+  border-radius: var(--neu-radius);
+}
+
+.neu-btn {
+  background: var(--neu-gradient);
+  box-shadow: var(--neu-shadow-raised-sm);
+  border-radius: var(--neu-radius-sm);
+  border: none;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  padding: 10px 20px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.neu-btn:hover {
+  background: var(--neu-gradient-hover);
+  box-shadow: var(--neu-shadow-raised);
+}
+
+.neu-btn:active {
+  box-shadow: var(--neu-shadow-inset-sm);
+}
+
+/* ============================================
+   PRIMENG NEUMORPHIC OVERRIDES
+   ============================================ */
+
+/* Cards */
+.p-card {
+  background: var(--neu-gradient) !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+  border: none !important;
+  border-radius: var(--neu-radius) !important;
+}
+
+/* DataTable */
+.p-datatable {
+  background: transparent !important;
+}
+
+.p-datatable .p-datatable-header {
+  background: transparent !important;
+  border: none !important;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  background: var(--neu-bg) !important;
+  border: none !important;
+  color: #475569 !important;
+  font-weight: 600;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+  background: var(--neu-bg) !important;
+  border: none !important;
+  transition: all 0.15s ease;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+  background: #e0e6ed !important;
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  border: none !important;
+  border-bottom: 1px solid #dce2e9 !important;
+}
+
+/* Inputs */
+.p-inputtext,
+.p-select,
+.p-textarea,
+.p-inputnumber-input {
+  background: var(--neu-bg) !important;
+  box-shadow: var(--neu-shadow-inset-sm) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--neu-radius-sm) !important;
+  transition: all 0.15s ease;
+}
+
+.p-inputtext:focus,
+.p-select:focus,
+.p-textarea:focus,
+.p-inputtext:enabled:focus {
+  border-color: var(--neu-indigo) !important;
+  box-shadow: var(--neu-shadow-inset-sm), 0 0 0 2px rgba(99, 102, 241, 0.2) !important;
+}
+
+/* Select panel */
+.p-select-panel {
+  background: var(--neu-bg) !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+  border: none !important;
+  border-radius: var(--neu-radius-sm) !important;
+}
+
+/* Buttons */
+.p-button:not(.p-button-text):not(.p-button-outlined):not(.p-button-link) {
+  box-shadow: var(--neu-shadow-raised-sm) !important;
+  border: none !important;
+  border-radius: var(--neu-radius-sm) !important;
+  transition: all 0.15s ease;
+}
+
+.p-button:not(.p-button-text):not(.p-button-outlined):not(.p-button-link):hover {
+  box-shadow: var(--neu-shadow-raised) !important;
+}
+
+.p-button:not(.p-button-text):not(.p-button-outlined):not(.p-button-link):active {
+  box-shadow: var(--neu-shadow-inset-sm) !important;
+}
+
+/* Tag badges */
+.p-tag {
+  box-shadow: var(--neu-shadow-raised-sm) !important;
+  border-radius: 20px !important;
+}
+
+/* Panel */
+.p-panel {
+  background: var(--neu-gradient) !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+  border: none !important;
+  border-radius: var(--neu-radius) !important;
+}
+
+.p-panel .p-panel-header {
+  background: transparent !important;
+  border: none !important;
+}
+
+.p-panel .p-panel-content {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Toolbar */
+.p-toolbar {
+  background: var(--neu-gradient) !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+  border: none !important;
+  border-radius: var(--neu-radius) !important;
+}
+
+/* Rating */
+.p-rating .p-rating-icon {
+  color: #c8ced5;
+  transition: all 0.15s ease;
+}
+
+.p-rating .p-rating-icon.p-rating-icon-active {
+  color: var(--neu-warning);
+}
+
+/* Timeline */
+.p-timeline .p-timeline-event-connector {
+  background: #c8ced5;
+}
+
+/* Toast */
+.p-toast .p-toast-message {
+  background: var(--neu-gradient) !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+  border: none !important;
+  border-radius: var(--neu-radius) !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--neu-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8ced5;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b0b6bd;
+}
+
+/* Print styles - solo mostrar la factura */
+@media print {
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  app-layout, .neu-sidebar, nav, header {
+    display: none !important;
+  }
+
+  .neu-raised {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0;
+  }
+
+  .neu-inset-sm {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0;
+  }
+
+  p-button, .p-button {
+    display: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

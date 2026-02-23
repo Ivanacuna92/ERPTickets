@@ -1,0 +1,95 @@
+<div class="flex flex-col gap-6">
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800 m-0">Dashboard de Tickets</h1>
+      <p class="text-sm text-slate-500 mt-1">Gestion y seguimiento de todos los tickets de servicio</p>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    @for (card of summaryCards; track card.label) {
+      <div class="neu-raised neu-accent-bar p-5 flex flex-col gap-3" [ngClass]="card.accent">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-500">{{ card.label }}</span>
+          <div class="neu-icon-circle w-10 h-10" [ngClass]="card.iconClass">
+            <i [class]="card.icon + ' text-base'"></i>
+          </div>
+        </div>
+        <span class="text-3xl font-bold" [style.color]="card.color">{{ card.count }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- Tickets Table -->
+  <div class="neu-raised neu-accent-bar neu-accent-blue p-5">
+    <p-table
+      [value]="tickets"
+      [paginator]="true"
+      [rows]="10"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} tickets"
+      [globalFilterFields]="['folio', 'title', 'clientName', 'status']"
+      styleClass="p-datatable-sm"
+    >
+      <ng-template #header>
+        <tr>
+          <th pSortableColumn="folio">Folio <p-sortIcon field="folio" /></th>
+          <th pSortableColumn="title">Titulo</th>
+          <th pSortableColumn="type">Tipo</th>
+          <th pSortableColumn="status">Estado</th>
+          <th pSortableColumn="priority">Prioridad</th>
+          <th>Cliente</th>
+          <th>Tecnico</th>
+          <th pSortableColumn="createdAt">Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-ticket>
+        <tr>
+          <td>
+            <span class="font-mono text-sm font-semibold text-indigo-600">{{ ticket.folio }}</span>
+          </td>
+          <td>
+            <span class="text-sm font-medium text-slate-700">{{ ticket.title }}</span>
+          </td>
+          <td>
+            <p-tag [value]="ticket.type | titlecase" [severity]="getTypeSeverity(ticket.type)" [rounded]="true" />
+          </td>
+          <td>
+            <app-status-badge [status]="ticket.status" />
+          </td>
+          <td>
+            <p-tag
+              [value]="ticket.priority | titlecase"
+              [severity]="getPrioritySeverity(ticket.priority)"
+              [rounded]="true"
+            />
+          </td>
+          <td>
+            <span class="text-sm text-slate-700">{{ ticket.clientName }}</span>
+          </td>
+          <td>
+            <span class="text-sm text-slate-600">{{ ticket.technicianName || 'Sin asignar' }}</span>
+          </td>
+          <td>
+            <span class="text-sm text-slate-500">{{ ticket.createdAt | date: 'dd/MM/yyyy' }}</span>
+          </td>
+          <td>
+            <a [routerLink]="['/tickets', ticket.id]" class="no-underline">
+              <p-button icon="pi pi-eye" [rounded]="true" [text]="true" size="small" />
+            </a>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="9" class="text-center py-8 text-slate-400">
+            No se encontraron tickets
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

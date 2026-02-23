@@ -1,0 +1,71 @@
+<div class="flex flex-col gap-6">
+  <div class="flex items-center gap-4">
+    <p-button icon="pi pi-arrow-left" [rounded]="true" [text]="true" (onClick)="goBack()" />
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800 m-0">Diagnostico</h1>
+      <p class="text-sm text-slate-500 mt-1">Registrar diagnostico del ticket {{ ticketId }}</p>
+    </div>
+  </div>
+
+  <!-- Existing diagnosis -->
+  @if (existingDiagnosis) {
+    <div class="neu-raised neu-accent-bar neu-accent-purple p-6">
+      <h3 class="text-lg font-semibold text-slate-700 mt-0 mb-4 neu-section-header neu-section-purple">Diagnostico Existente</h3>
+      <div class="flex flex-col gap-3">
+        <div class="neu-inset-sm p-4">
+          <span class="text-xs text-slate-400 uppercase tracking-wide">Hallazgos</span>
+          <p class="text-sm text-slate-700 mt-1">{{ existingDiagnosis.findings }}</p>
+        </div>
+        <div class="neu-inset-sm p-4">
+          <span class="text-xs text-slate-400 uppercase tracking-wide">Recomendacion</span>
+          <p class="text-sm text-slate-700 mt-1">{{ existingDiagnosis.recommendation }}</p>
+        </div>
+        <div class="flex gap-4">
+          <div class="neu-inset-sm p-3 flex-1">
+            <span class="text-xs text-slate-400">Requiere cotizacion</span>
+            <p class="text-sm font-semibold text-slate-700 m-0">{{ existingDiagnosis.requiresQuotation ? 'Si' : 'No' }}</p>
+          </div>
+          <div class="neu-inset-sm p-3 flex-1">
+            <span class="text-xs text-slate-400">Horas estimadas</span>
+            <p class="text-sm font-semibold text-slate-700 m-0">{{ existingDiagnosis.estimatedHours }}h</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- New Diagnosis Form -->
+  @if (!existingDiagnosis) {
+    <div class="neu-raised neu-accent-bar neu-accent-purple p-6">
+      <form (ngSubmit)="onSubmit()" class="flex flex-col gap-5">
+        <div class="flex flex-col gap-2">
+          <label class="text-sm font-semibold text-slate-700">Hallazgos</label>
+          <textarea pTextarea [(ngModel)]="form.findings" name="findings" rows="4"
+            placeholder="Describa los hallazgos del diagnostico..."></textarea>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="text-sm font-semibold text-slate-700">Recomendacion</label>
+          <textarea pTextarea [(ngModel)]="form.recommendation" name="recommendation" rows="3"
+            placeholder="Que se recomienda hacer..."></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-semibold text-slate-700">Horas estimadas</label>
+            <p-inputNumber [(ngModel)]="form.estimatedHours" name="estimatedHours" [min]="0" [max]="999" />
+          </div>
+          <div class="flex items-center gap-3 pt-6">
+            <p-checkbox [(ngModel)]="form.requiresQuotation" name="requiresQuotation" [binary]="true" />
+            <label class="text-sm text-slate-700">Requiere cotizacion</label>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4">
+          <p-button label="Cancelar" severity="secondary" [outlined]="true" (onClick)="goBack()" />
+          <p-button label="Guardar Diagnostico" icon="pi pi-check" type="submit" />
+        </div>
+      </form>
+    </div>
+  }
+</div>

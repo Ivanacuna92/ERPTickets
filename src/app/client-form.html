@@ -1,0 +1,122 @@
+<!-- Success Screen -->
+@if (submitted) {
+  <div class="min-h-screen flex items-center justify-center" style="background: var(--neu-bg);">
+    <div class="neu-raised p-10 text-center max-w-md flex flex-col items-center gap-4">
+      <div class="flex items-center justify-center w-16 h-16 rounded-full"
+        style="background: linear-gradient(145deg, #10b981, #059669); box-shadow: 3px 3px 6px #c8ced5, -3px -3px 6px #ffffff;">
+        <i class="pi pi-check text-white text-2xl"></i>
+      </div>
+      <h2 class="text-xl font-bold text-slate-800 m-0">Solicitud Enviada</h2>
+      <p class="text-sm text-slate-500 m-0">Su ticket ha sido registrado exitosamente.</p>
+      <div class="neu-inset-sm px-6 py-3 mt-2">
+        <span class="text-xs text-slate-400">Folio de seguimiento</span>
+        <p class="text-lg font-mono font-bold text-indigo-600 m-0 mt-1">{{ submittedFolio }}</p>
+      </div>
+      <p class="text-xs text-slate-400 m-0">Guarde este folio para dar seguimiento a su solicitud.</p>
+    </div>
+  </div>
+}
+
+@if (!submitted) {
+<div class="min-h-screen flex flex-col" style="background: var(--neu-bg);">
+  <!-- Public Header -->
+  <header class="flex items-center justify-center gap-3 py-6">
+    <div class="neu-icon-circle w-10 h-10 rounded-xl neu-icon-indigo font-bold text-sm">
+      ERP
+    </div>
+    <span class="text-xl font-bold text-slate-700">ERP Tickets</span>
+  </header>
+
+  <!-- Form Container -->
+  <div class="flex-1 flex justify-center px-4 pb-8">
+    <div class="w-full max-w-2xl flex flex-col gap-6">
+      <div class="text-center">
+        <h1 class="text-2xl font-bold text-slate-800 m-0">Solicitud de Servicio</h1>
+        <p class="text-sm text-slate-500 mt-1">Complete el formulario para generar un nuevo ticket de soporte</p>
+      </div>
+
+      <div class="neu-raised neu-accent-bar neu-accent-multi p-6">
+        <form (ngSubmit)="onSubmit()" class="flex flex-col gap-6">
+          <!-- Tipo de Ticket -->
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-semibold text-slate-700">Tipo de Solicitud</label>
+            <div class="flex gap-4">
+              @for (option of ticketTypes; track option.value) {
+                <div
+                  class="neu-type-card flex-1 p-4 rounded-xl cursor-pointer transition-all duration-150 flex flex-col items-center gap-2"
+                  [class.neu-type-active]="form.type === option.value"
+                  (click)="form.type = option.value"
+                >
+                  <i [class]="option.icon + ' text-2xl'" [style.color]="option.color"></i>
+                  <span class="text-sm font-medium text-slate-700">{{ option.label }}</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Datos del Cliente -->
+          <div class="flex flex-col gap-4">
+            <h3 class="text-lg font-semibold text-slate-700 m-0">Datos del Cliente</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1">
+                <label class="text-sm text-slate-600">Nombre completo</label>
+                <input pInputText [(ngModel)]="form.clientName" name="clientName" placeholder="Ej: Ana Garcia" />
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="text-sm text-slate-600">Telefono de contacto</label>
+                <input pInputText [(ngModel)]="form.contactPhone" name="contactPhone" placeholder="Ej: 55-1234-5678" />
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="text-sm text-slate-600">Email de contacto</label>
+                <input pInputText [(ngModel)]="form.contactEmail" name="contactEmail" placeholder="Ej: correo@gmail.com" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Datos del Equipo -->
+          <div class="flex flex-col gap-4">
+            <h3 class="text-lg font-semibold text-slate-700 m-0">Datos del Equipo / Servicio</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1">
+                <label class="text-sm text-slate-600">Tipo de equipo</label>
+                <input pInputText [(ngModel)]="form.equipmentType" name="equipmentType" placeholder="Ej: Impresora HP LaserJet" />
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="text-sm text-slate-600">Numero de serie</label>
+                <input pInputText [(ngModel)]="form.serialNumber" name="serialNumber" placeholder="Ej: SN-HP-2024-8847" />
+              </div>
+              @if (form.type === 'poliza') {
+                <div class="flex flex-col gap-1">
+                  <label class="text-sm text-slate-600">Numero de poliza</label>
+                  <input pInputText [(ngModel)]="form.policyNumber" name="policyNumber" placeholder="Ej: POL-2026-0045" />
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Descripcion -->
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-semibold text-slate-700">Titulo del problema</label>
+            <input pInputText [(ngModel)]="form.title" name="title" placeholder="Descripcion breve del problema" />
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-semibold text-slate-700">Descripcion detallada</label>
+            <textarea pTextarea [(ngModel)]="form.description" name="description" rows="4"
+              placeholder="Describa el problema o servicio requerido con el mayor detalle posible..."></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="flex justify-center pt-4">
+            <p-button label="Enviar Solicitud" icon="pi pi-send" type="submit" />
+          </div>
+        </form>
+      </div>
+
+      <p class="text-center text-xs text-slate-400">
+        Una vez enviada su solicitud, recibira un folio de seguimiento.
+      </p>
+    </div>
+  </div>
+</div>
+}

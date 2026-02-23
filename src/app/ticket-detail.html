@@ -1,0 +1,196 @@
+@if (ticket) {
+  <div class="flex flex-col gap-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a routerLink="/dashboard" class="no-underline">
+          <p-button icon="pi pi-arrow-left" [rounded]="true" [text]="true" />
+        </a>
+        <div>
+          <h1 class="text-2xl font-bold text-slate-800 m-0">{{ ticket.folio }}</h1>
+          <p class="text-sm text-slate-500 mt-1">{{ ticket.title }}</p>
+        </div>
+      </div>
+      <app-status-badge [status]="ticket.status" />
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Main Info -->
+      <div class="lg:col-span-2 flex flex-col gap-6">
+        <!-- Ticket Details -->
+        <div class="neu-raised neu-accent-bar neu-accent-indigo p-6">
+          <h3 class="text-lg font-semibold text-slate-700 mt-0 mb-4 neu-section-header neu-section-blue">Detalles del Ticket</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="text-xs text-slate-400 uppercase tracking-wide">Tipo</span>
+              <span class="text-sm font-medium text-slate-700">{{ ticket.type | titlecase }}</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-xs text-slate-400 uppercase tracking-wide">Prioridad</span>
+              <span class="text-sm font-medium text-slate-700">{{ ticket.priority | titlecase }}</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-xs text-slate-400 uppercase tracking-wide">Equipo</span>
+              <span class="text-sm font-medium text-slate-700">{{ ticket.equipmentType }}</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-xs text-slate-400 uppercase tracking-wide">No. Serie</span>
+              <span class="text-sm font-medium text-slate-700">{{ ticket.serialNumber || 'N/A' }}</span>
+            </div>
+            @if (ticket.policyNumber) {
+              <div class="flex flex-col gap-1">
+                <span class="text-xs text-slate-400 uppercase tracking-wide">No. Poliza</span>
+                <span class="text-sm font-medium text-slate-700">{{ ticket.policyNumber }}</span>
+              </div>
+            }
+            <div class="flex flex-col gap-1">
+              <span class="text-xs text-slate-400 uppercase tracking-wide">Fecha de Creacion</span>
+              <span class="text-sm font-medium text-slate-700">{{ ticket.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-col gap-1">
+            <span class="text-xs text-slate-400 uppercase tracking-wide">Descripcion</span>
+            <p class="text-sm text-slate-600 leading-relaxed">{{ ticket.description }}</p>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="neu-raised neu-accent-bar neu-accent-amber p-6">
+          <h3 class="text-lg font-semibold text-slate-700 mt-0 mb-4 neu-section-header neu-section-amber">Acciones</h3>
+          <div class="flex flex-wrap gap-3">
+            @if (ticket.status === 'asignado' || ticket.status === 'diagnostico') {
+              <a [routerLink]="['/diagnosis', ticket.id]" class="no-underline">
+                <p-button label="Diagnostico" icon="pi pi-search" severity="info" />
+              </a>
+            }
+            @if ((ticket.status === 'cotizacion' || ticket.status === 'diagnostico') && requiresQuotation) {
+              <a [routerLink]="['/quotation', ticket.id]" class="no-underline">
+                <p-button label="Cotizacion" icon="pi pi-dollar" severity="warn" />
+              </a>
+            }
+            @if (ticket.status !== 'abierto' && ticket.status !== 'completado' && ticket.status !== 'firmado' && ticket.status !== 'facturado') {
+              <a [routerLink]="['/service-order', ticket.id]" class="no-underline">
+                <p-button label="Orden de Servicio" icon="pi pi-file-edit" />
+              </a>
+            }
+            @if (ticket.status === 'firmado' || ticket.status === 'facturado') {
+              <a [routerLink]="['/billing', ticket.id]" class="no-underline">
+                <p-button label="Facturacion" icon="pi pi-receipt" severity="success" />
+              </a>
+            }
+            @if (ticket.status === 'facturado' || ticket.status === 'completado') {
+              <p-button label="Descargar PDF" icon="pi pi-download" severity="secondary" [outlined]="true" (onClick)="downloadPdf()" />
+            }
+          </div>
+        </div>
+
+        <!-- Survey Results or Link -->
+        @if (ticket.status === 'completado') {
+          <div class="neu-raised neu-accent-bar neu-accent-emerald p-6">
+            <h3 class="text-lg font-semibold text-slate-700 mt-0 mb-4 neu-section-header neu-section-emerald">Encuesta de Satisfaccion</h3>
+            @if (survey) {
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between neu-inset-sm p-3">
+                  <span class="text-sm text-slate-600">General</span>
+                  <p-rating [(ngModel)]="survey.overallRating" [readonly]="true" />
+                </div>
+                <div class="flex items-center justify-between neu-inset-sm p-3">
+                  <span class="text-sm text-slate-600">Puntualidad</span>
+                  <p-rating [(ngModel)]="survey.timelinessRating" [readonly]="true" />
+                </div>
+                <div class="flex items-center justify-between neu-inset-sm p-3">
+                  <span class="text-sm text-slate-600">Calidad</span>
+                  <p-rating [(ngModel)]="survey.qualityRating" [readonly]="true" />
+                </div>
+                <div class="flex items-center justify-between neu-inset-sm p-3">
+                  <span class="text-sm text-slate-600">Comunicacion</span>
+                  <p-rating [(ngModel)]="survey.communicationRating" [readonly]="true" />
+                </div>
+                @if (survey.comments) {
+                  <div class="neu-inset-sm p-3">
+                    <span class="text-xs text-slate-400 uppercase tracking-wide">Comentarios</span>
+                    <p class="text-sm text-slate-700 m-0 mt-1">{{ survey.comments }}</p>
+                  </div>
+                }
+              </div>
+            } @else {
+              <p class="text-sm text-slate-500 mb-3">Comparta este enlace con el cliente para que complete la encuesta:</p>
+              <div class="flex items-center gap-3">
+                <div class="neu-inset-sm px-4 py-3 flex-1 overflow-hidden">
+                  <span class="text-sm font-mono text-emerald-600 break-all">{{ surveyUrl }}</span>
+                </div>
+                <p-button icon="pi pi-copy" [rounded]="true" severity="secondary" (onClick)="copySurveyLink()" />
+              </div>
+              @if (linkCopied) {
+                <p class="text-xs text-green-600 mt-2 m-0">Enlace copiado al portapapeles</p>
+              }
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Sidebar -->
+      <div class="flex flex-col gap-6">
+        <!-- Client Info -->
+        <div class="neu-raised neu-accent-bar neu-accent-teal p-6">
+          <h3 class="text-lg font-semibold text-slate-700 mt-0 mb-4 neu-section-header neu-section-teal">Cliente</h3>
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <div class="neu-icon-circle w-10 h-10 neu-icon-teal font-bold text-sm">
+                {{ ticket.clientName.charAt(0) }}
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-700 m-0">{{ ticket.clientName }}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-600">
+              <i class="pi pi-phone text-xs"></i>
+              <span>{{ ticket.contactPhone }}</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-600">
+              <i class="pi pi-envelope text-xs"></i>
+              <span>{{ ticket.contactEmail }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Priority -->
+        <div class="neu-raised neu-accent-bar neu-accent-amber p-6">
+          <h3 class="text-lg font-semibold text-slate-700 mt-0 mb-4 neu-section-header neu-section-amber">Prioridad</h3>
+          <p-select
+            [options]="priorities"
+            optionLabel="label"
+            optionValue="value"
+            [(ngModel)]="selectedPriority"
+            placeholder="Asignar prioridad"
+            class="w-full"
+            (onChange)="assignPriority()"
+          />
+        </div>
+
+        <!-- Assign Technician -->
+        <div class="neu-raised neu-accent-bar neu-accent-purple p-6">
+          <h3 class="text-lg font-semibold text-slate-700 mt-0 mb-4 neu-section-header neu-section-purple">Tecnico Asignado</h3>
+          @if (ticket.technicianName) {
+            <div class="flex items-center gap-3 mb-4">
+              <div class="neu-icon-circle w-10 h-10 neu-icon-purple font-bold text-sm">
+                {{ ticket.technicianName.charAt(0) }}
+              </div>
+              <span class="text-sm font-medium text-slate-700">{{ ticket.technicianName }}</span>
+            </div>
+          }
+          <p-select
+            [options]="technicians"
+            optionLabel="name"
+            optionValue="id"
+            [(ngModel)]="selectedTechnicianId"
+            placeholder="Asignar tecnico"
+            class="w-full"
+            (onChange)="assignTechnician()"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+}

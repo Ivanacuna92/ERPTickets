@@ -1,0 +1,47 @@
+<div class="flex flex-col gap-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800 m-0">Vista de Tecnico</h1>
+    <p class="text-sm text-slate-500 mt-1">Tickets asignados a Miguel Tecnico</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @for (ticket of tickets; track ticket.id) {
+      <div class="neu-raised neu-accent-bar neu-accent-purple p-5 flex flex-col gap-3 cursor-pointer transition-all duration-150 hover:translate-y-[-2px]">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-sm font-semibold text-purple-600">{{ ticket.folio }}</span>
+          <app-status-badge [status]="ticket.status" />
+        </div>
+
+        <h3 class="text-base font-semibold text-slate-700 m-0">{{ ticket.title }}</h3>
+
+        <p class="text-sm text-slate-500 m-0 line-clamp-2">{{ ticket.description }}</p>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+          <span class="text-xs text-slate-400">{{ ticket.createdAt | date: 'dd/MM/yyyy' }}</span>
+          <div class="flex gap-2">
+            @if (ticket.status === 'asignado') {
+              <a [routerLink]="['/diagnosis', ticket.id]" class="no-underline">
+                <p-button label="Diagnosticar" icon="pi pi-search" size="small" />
+              </a>
+            }
+            @if (ticket.status === 'diagnostico' || ticket.status === 'en_servicio') {
+              <a [routerLink]="['/service-order', ticket.id]" class="no-underline">
+                <p-button label="Orden" icon="pi pi-file-edit" size="small" severity="info" />
+              </a>
+            }
+            <a [routerLink]="['/tickets', ticket.id]" class="no-underline">
+              <p-button icon="pi pi-eye" [rounded]="true" [text]="true" size="small" />
+            </a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (tickets.length === 0) {
+    <div class="neu-inset p-12 text-center">
+      <i class="pi pi-inbox text-4xl text-slate-300 mb-4"></i>
+      <p class="text-slate-400">No hay tickets asignados</p>
+    </div>
+  }
+</div>

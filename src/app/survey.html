@@ -1,0 +1,79 @@
+<!-- Success Screen -->
+@if (submitted) {
+  <div class="min-h-screen flex items-center justify-center" style="background: var(--neu-bg);">
+    <div class="neu-raised p-10 text-center max-w-md flex flex-col items-center gap-4">
+      <div class="flex items-center justify-center w-16 h-16 rounded-full"
+        style="background: linear-gradient(145deg, #10b981, #059669); box-shadow: 3px 3px 6px #c8ced5, -3px -3px 6px #ffffff;">
+        <i class="pi pi-check text-white text-2xl"></i>
+      </div>
+      <h2 class="text-xl font-bold text-slate-800 m-0">Gracias por su opinion</h2>
+      <p class="text-sm text-slate-500 m-0">Su encuesta de satisfaccion ha sido registrada exitosamente.</p>
+    </div>
+  </div>
+}
+
+<!-- Already answered -->
+@if (!submitted && existingSurvey) {
+  <div class="min-h-screen flex items-center justify-center" style="background: var(--neu-bg);">
+    <div class="neu-raised p-10 text-center max-w-md flex flex-col items-center gap-4">
+      <div class="neu-icon-circle w-16 h-16 neu-icon-indigo">
+        <i class="pi pi-info-circle text-white text-2xl"></i>
+      </div>
+      <h2 class="text-xl font-bold text-slate-800 m-0">Encuesta ya completada</h2>
+      <p class="text-sm text-slate-500 m-0">Esta encuesta ya fue respondida. Gracias por su participacion.</p>
+    </div>
+  </div>
+}
+
+<!-- Survey Form -->
+@if (!submitted && !existingSurvey) {
+  <div class="min-h-screen flex flex-col" style="background: var(--neu-bg);">
+    <!-- Public Header -->
+    <header class="flex items-center justify-center gap-3 py-6">
+      <div class="neu-icon-circle w-10 h-10 rounded-xl neu-icon-indigo font-bold text-sm">
+        ERP
+      </div>
+      <span class="text-xl font-bold text-slate-700">ERP Tickets</span>
+    </header>
+
+    <!-- Form Container -->
+    <div class="flex-1 flex justify-center px-4 pb-8">
+      <div class="w-full max-w-2xl flex flex-col gap-6">
+        <div class="text-center">
+          <h1 class="text-2xl font-bold text-slate-800 m-0">Encuesta de Satisfaccion</h1>
+          <p class="text-sm text-slate-500 mt-1">Ayudenos a mejorar nuestro servicio calificando su experiencia</p>
+        </div>
+
+        <div class="neu-raised neu-accent-bar neu-accent-multi p-6">
+          <form (ngSubmit)="onSubmit()" class="flex flex-col gap-5">
+            @for (rating of formRatings; track rating.key) {
+              <div class="flex items-center justify-between neu-inset-sm p-4">
+                <span class="text-sm font-medium text-slate-700">{{ rating.label }}</span>
+                <p-rating [(ngModel)]="rating.value" [name]="rating.key" />
+              </div>
+            }
+
+            <div class="flex flex-col gap-2">
+              <label class="text-sm font-semibold text-slate-700">Comentarios</label>
+              <textarea pTextarea [(ngModel)]="comments" name="comments" rows="3"
+                placeholder="Cuentanos tu experiencia..."></textarea>
+            </div>
+
+            <div class="flex items-center gap-3 neu-inset-sm p-4">
+              <p-checkbox [(ngModel)]="wouldRecommend" name="wouldRecommend" [binary]="true" />
+              <label class="text-sm text-slate-700">Recomendaria nuestro servicio a otros?</label>
+            </div>
+
+            <div class="flex justify-center pt-4">
+              <p-button label="Enviar Encuesta" icon="pi pi-send" type="submit" />
+            </div>
+          </form>
+        </div>
+
+        <p class="text-center text-xs text-slate-400">
+          Su opinion es muy importante para nosotros.
+        </p>
+      </div>
+    </div>
+  </div>
+}

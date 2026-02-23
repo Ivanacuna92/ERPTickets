@@ -1,0 +1,43 @@
+<div class="flex h-screen overflow-hidden">
+  <!-- Sidebar -->
+  <aside class="neu-sidebar flex flex-col w-64 min-w-64 h-full p-4 gap-2">
+    <!-- Logo -->
+    <div class="flex items-center gap-3 px-3 py-4 mb-4">
+      <div class="neu-logo-icon flex items-center justify-center w-10 h-10 rounded-xl text-white font-bold text-sm">
+        ERP
+      </div>
+      <span class="text-lg font-bold text-slate-700">ERP Tickets</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex flex-col gap-1 flex-1">
+      @for (item of menuItems; track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="neu-nav-active"
+          [routerLinkActiveOptions]="{ exact: item.exact }"
+          class="neu-nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 no-underline transition-all duration-150 hover:text-slate-800"
+        >
+          <i [class]="item.icon + ' text-lg'"></i>
+          <span class="text-sm font-medium">{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <!-- User -->
+    <div class="neu-raised-sm p-3 flex items-center gap-3 mt-auto">
+      <div class="neu-icon-circle w-9 h-9 neu-icon-indigo font-bold text-xs">
+        CA
+      </div>
+      <div class="flex flex-col">
+        <span class="text-sm font-semibold text-slate-700">Carlos Admin</span>
+        <span class="text-xs text-slate-400">Administrador</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 overflow-auto p-6">
+    <router-outlet />
+  </main>
+</div>
